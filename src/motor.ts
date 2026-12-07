@@ -1,25 +1,17 @@
+import { evaluarTransicion } from "./transiciones.ts";
 import type {
   EstadoSensor,
   EstadoSensorSnapshot,
   EventoAlerta,
-  MotivoRechazo,
   ResultadoLectura
 } from "./tipos.ts";
+import { validarLectura } from "./validacion.ts";
 
 interface EstadoInternoSensor {
   estado: EstadoSensor;
-  rachaActivacion: number;
-  rachaRecuperacion: number;
+  racha: number;
   ultimoInstanteAceptado: number | null;
   eventos: EventoAlerta[];
-}
-
-function rechazo(motivoRechazo: MotivoRechazo): ResultadoLectura {
-  return {
-    aceptada: false,
-    motivoRechazo,
-    eventos: []
-  };
 }
 
 export class MotorAlertas {
@@ -30,8 +22,7 @@ export class MotorAlertas {
       if (!this.sensores.has(sensorId)) {
         this.sensores.set(sensorId, {
           estado: "NORMAL",
-          rachaActivacion: 0,
-          rachaRecuperacion: 0,
+          racha: 0,
           ultimoInstanteAceptado: null,
           eventos: []
         });
@@ -42,59 +33,33 @@ export class MotorAlertas {
   procesarLectura(sensorId: string, instante: unknown, temperatura: unknown): ResultadoLectura {
     const registro = this.sensores.get(sensorId);
     if (registro === undefined) {
-      return rechazo("SENSOR_NO_REGISTRADO");
+      return { aceptada: false, motivoRechazo: "SENSOR_NO_REGISTRADO", eventos: [] };
     }
 
-    if (typeof instante !== "number" || !Number.isInteger(instante) || instante < 0) {
-      return rechazo("INSTANTE_INVALIDO");
+    const motivo = validarLectura(registro.ultimoInstanteAceptado, instante, temperatura);
+    if (motivo !== null) {
+      return { aceptada: false, motivoRechazo: motivo, eventos: [] };
     }
 
-    if (
-      typeof temperatura !== "number" ||
-      !Number.isFinite(temperatura) ||
-      temperatura < -40 ||
-      temperatura > 150
-    ) {
-      return rechazo("TEMPERATURA_INVALIDA");
+    const instanteValido = instante as number;
+    const temperaturaValida = temperatura as number;
+    registro.ultimoInstanteAceptado = instanteValido;
+
+    const transicion = evaluarTransicion(
+      sensorId,
+      registro.estado,
+      registro.racha,
+      instanteValido,
+      temperaturaValida
+    );
+    registro.estado = transicion.estado;
+    registro.racha = transicion.racha;
+
+    if (transicion.evento === null) {
+      return { aceptada: true, motivoRechazo: null, eventos: [] };
     }
-
-    if (registro.ultimoInstanteAceptado !== null && instante <= registro.ultimoInstanteAceptado) {
-      return rechazo("ORDEN_TEMPORAL_INVALIDO");
-    }
-
-    registro.ultimoInstanteAceptado = instante;
-
-    if (registro.estado === "NORMAL") {
-      if (temperatura >= 80) {
-        registro.rachaActivacion += 1;
-        if (registro.rachaActivacion >= 3) {
-          registro.estado = "ALERTA";
-          registro.rachaActivacion = 0;
-          registro.rachaRecuperacion = 0;
-          const evento: EventoAlerta = { sensorId, tipo: "ALERTA_ABIERTA", instante };
-          registro.eventos.push(evento);
-          return { aceptada: true, motivoRechazo: null, eventos: [{ ...evento }] };
-        }
-      } else {
-        registro.rachaActivacion = 0;
-      }
-    } else {
-      if (temperatura <= 75) {
-        registro.rachaRecuperacion += 1;
-        if (registro.rachaRecuperacion >= 2) {
-          registro.estado = "NORMAL";
-          registro.rachaActivacion = 0;
-          registro.rachaRecuperacion = 0;
-          const evento: EventoAlerta = { sensorId, tipo: "ALERTA_CERRADA", instante };
-          registro.eventos.push(evento);
-          return { aceptada: true, motivoRechazo: null, eventos: [{ ...evento }] };
-        }
-      } else {
-        registro.rachaRecuperacion = 0;
-      }
-    }
-
-    return { aceptada: true, motivoRechazo: null, eventos: [] };
+    registro.eventos.push(transicion.evento);
+    return { aceptada: true, motivoRechazo: null, eventos: [{ ...transicion.evento }] };
   }
 
   consultarEstado(sensorId: string): EstadoSensorSnapshot {
