@@ -1,0 +1,11 @@
+CRAP Report
+===========
+Languages: typescript
+
+Function                       Namespace                             CC    Cov%     CRAP
+----------------------------------------------------------------------------------------
+procesarLectura                motor.MotorAlertas                    16  92.6%     16.1
+constructor                    motor.MotorAlertas                     3  50.0%      4.1
+consultarEstado                motor.MotorAlertas                     2 100.0%      2.0
+rechazo                        motor                                  1 100.0%      1.0
+Wrote C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\.metrics\crap.edn

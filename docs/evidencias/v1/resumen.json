@@ -1,0 +1,144 @@
+{
+  "fecha": "2026-12-07T17:41:50.073Z",
+  "typecheckOk": true,
+  "aceptacion": {
+    "aprobados": 45,
+    "totales": 45
+  },
+  "cobertura": {
+    "lines": {
+      "total": 42,
+      "covered": 40,
+      "skipped": 0,
+      "pct": 95.23
+    },
+    "statements": {
+      "total": 42,
+      "covered": 40,
+      "skipped": 0,
+      "pct": 95.23
+    },
+    "functions": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 31,
+      "covered": 28,
+      "skipped": 0,
+      "pct": 90.32
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": "Unknown"
+    }
+  },
+  "crap": {
+    "totalFunciones": 4,
+    "sinCobertura": 0,
+    "conCrapMayorIgual10": 1,
+    "maxCrap": 16.104,
+    "entries": [
+      {
+        "name": "procesarLectura",
+        "namespace": "motor.MotorAlertas",
+        "complexity": 16,
+        "coverage": 92.5926,
+        "crap": 16.104
+      },
+      {
+        "name": "constructor",
+        "namespace": "motor.MotorAlertas",
+        "complexity": 3,
+        "coverage": 50,
+        "crap": 4.125
+      },
+      {
+        "name": "consultarEstado",
+        "namespace": "motor.MotorAlertas",
+        "complexity": 2,
+        "coverage": 100,
+        "crap": 2
+      },
+      {
+        "name": "rechazo",
+        "namespace": "motor",
+        "complexity": 1,
+        "coverage": 100,
+        "crap": 1
+      }
+    ]
+  },
+  "duplicacion": {
+    "umbral": 0.8,
+    "minLines": 4,
+    "minNodes": 20,
+    "candidatosPendientes": 0,
+    "candidates": []
+  },
+  "mutacion": {
+    "exitCode": 3,
+    "killed": 33,
+    "survived": 4,
+    "uncovered": 2,
+    "sites": 39,
+    "forms": [
+      {
+        "id": "defn/constructor",
+        "kind": "defn",
+        "file": "src/motor.ts",
+        "line": 28,
+        "end-line": 40,
+        "hash": "02ba50707215a359a5c41ba2d967c406b1b5918f26418132be90e7952d11eb14",
+        "killed": 2,
+        "survived": 1,
+        "uncovered": 0,
+        "sites": 3
+      },
+      {
+        "id": "defn/procesarLectura",
+        "kind": "defn",
+        "file": "src/motor.ts",
+        "line": 42,
+        "end-line": 98,
+        "hash": "853d2075723cf1e75505d8d5125879a8a8f3f9a2af4713899df09fac6f4d2474",
+        "killed": 29,
+        "survived": 3,
+        "uncovered": 2,
+        "sites": 34
+      },
+      {
+        "id": "defn/consultarEstado",
+        "kind": "defn",
+        "file": "src/motor.ts",
+        "line": 100,
+        "end-line": 111,
+        "hash": "a93aa95fe3448d0292aa5df17bb322975dd05d27c64688f6aee9553176f58a49",
+        "killed": 1,
+        "survived": 0,
+        "uncovered": 0,
+        "sites": 1
+      },
+      {
+        "id": "defn/rechazo",
+        "kind": "defn",
+        "file": "src/motor.ts",
+        "line": 17,
+        "end-line": 23,
+        "hash": "af72469ce75e772e5aaa4ca6d9b7056a6f4af8eeb2322ccf4951372b9197de15",
+        "killed": 1,
+        "survived": 0,
+        "uncovered": 0,
+        "sites": 1
+      }
+    ]
+  },
+  "fallos": [
+    "crapper fallo: entradas=4, sinCobertura=0, crap>=10=1",
+    "mutator fallo (exit=3): killed=33, survived=4, uncovered=2, sites=39"
+  ]
+}
