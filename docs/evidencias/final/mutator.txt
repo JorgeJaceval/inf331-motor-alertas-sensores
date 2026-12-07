@@ -1,0 +1,128 @@
+KILLED    src/motor.ts:22 delete !
+KILLED    src/motor.ts:25 0 -> 1
+KILLED    src/motor.ts:35 === -> !==
+KILLED    src/motor.ts:36 false -> true
+KILLED    src/motor.ts:40 !== -> ===
+KILLED    src/motor.ts:41 false -> true
+KILLED    src/motor.ts:58 === -> !==
+KILLED    src/motor.ts:59 true -> false
+KILLED    src/motor.ts:62 true -> false
+KILLED    src/motor.ts:67 === -> !==
+KILLED    src/transiciones.ts:29 === -> !==
+KILLED    src/transiciones.ts:30 >= -> >
+KILLED    src/transiciones.ts:32 <= -> <
+KILLED    src/transiciones.ts:42 delete !
+KILLED    src/transiciones.ts:43 0 -> 1
+KILLED    src/transiciones.ts:47 + -> -
+KILLED    src/transiciones.ts:47 1 -> 0
+KILLED    src/transiciones.ts:48 < -> <=
+KILLED    src/transiciones.ts:54 0 -> 1
+KILLED    src/validacion.ts:7 === -> !==
+KILLED    src/validacion.ts:7 && -> ||
+KILLED    src/validacion.ts:7 && -> ||
+KILLED    src/validacion.ts:7 >= -> >
+KILLED    src/validacion.ts:7 0 -> 1
+KILLED    src/validacion.ts:12 === -> !==
+KILLED    src/validacion.ts:12 && -> ||
+KILLED    src/validacion.ts:13 && -> ||
+KILLED    src/validacion.ts:14 >= -> >
+KILLED    src/validacion.ts:14 && -> ||
+KILLED    src/validacion.ts:15 <= -> <
+KILLED    src/validacion.ts:24 delete !
+KILLED    src/validacion.ts:27 delete !
+KILLED    src/validacion.ts:30 !== -> ===
+KILLED    src/validacion.ts:30 && -> ||
+KILLED    src/validacion.ts:30 <= -> <
+Function            Namespace           Killed  Survived  Uncovered  Sites   Score
+----------------------------------------------------------------------------------
+constructor         motor.MotorAlertas       2         0          0      2 100.0%
+consultarEstado     motor.MotorAlertas       1         0          0      1 100.0%
+cumpleUmbral        transiciones             3         0          0      3 100.0%
+esInstanteValido    validacion               5         0          0      5 100.0%
+esTemperaturaValida validacion               6         0          0      6 100.0%
+evaluarTransicion   transiciones             6         0          0      6 100.0%
+procesarLectura     motor.MotorAlertas       7         0          0      7 100.0%
+validarLectura      validacion               5         0          0      5 100.0%
+----------------------------------------------------------------------------------
+Total                                       35         0          0     35  100.0%
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-c4c086e9-0302-479a-995f-a31e7fb5bfd6\worker-0) node scripts/run-tests.mjs
+src/motor.ts:22 delete !
+src/motor.ts:25 0 -> 1
+src/motor.ts:35 === -> !==
+src/motor.ts:36 false -> true
+src/motor.ts:40 !== -> ===
+src/motor.ts:41 false -> true
+src/motor.ts:58 === -> !==
+src/motor.ts:59 true -> false
+src/motor.ts:62 true -> false
+src/motor.ts:67 === -> !==
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-c4c086e9-0302-479a-995f-a31e7fb5bfd6\worker-2) node scripts/run-tests.mjs+ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-c4c086e9-0302-479a-995f-a31e7fb5bfd6\worker-1) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-c4c086e9-0302-479a-995f-a31e7fb5bfd6\worker-0) node scripts/run-tests.mjs
+
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-c4c086e9-0302-479a-995f-a31e7fb5bfd6\worker-4) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-c4c086e9-0302-479a-995f-a31e7fb5bfd6\worker-3) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-c4c086e9-0302-479a-995f-a31e7fb5bfd6\worker-5) node scripts/run-tests.mjs+ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-c4c086e9-0302-479a-995f-a31e7fb5bfd6\worker-6) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-c4c086e9-0302-479a-995f-a31e7fb5bfd6\worker-7) node scripts/run-tests.mjs+ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-c4c086e9-0302-479a-995f-a31e7fb5bfd6\worker-8) node scripts/run-tests.mjs
+
+
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-c4c086e9-0302-479a-995f-a31e7fb5bfd6\worker-9) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-41654e9b-bb35-40c4-9924-b1e9d27c935f\worker-0) node scripts/run-tests.mjs
+src/transiciones.ts:29 === -> !==
+src/transiciones.ts:30 >= -> >
+src/transiciones.ts:32 <= -> <
+src/transiciones.ts:42 delete !
+src/transiciones.ts:43 0 -> 1
+src/transiciones.ts:47 + -> -
+src/transiciones.ts:47 1 -> 0
+src/transiciones.ts:48 < -> <=
+src/transiciones.ts:54 0 -> 1
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-41654e9b-bb35-40c4-9924-b1e9d27c935f\worker-0) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-41654e9b-bb35-40c4-9924-b1e9d27c935f\worker-2) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-41654e9b-bb35-40c4-9924-b1e9d27c935f\worker-1) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-41654e9b-bb35-40c4-9924-b1e9d27c935f\worker-5) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-41654e9b-bb35-40c4-9924-b1e9d27c935f\worker-4) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-41654e9b-bb35-40c4-9924-b1e9d27c935f\worker-3) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-41654e9b-bb35-40c4-9924-b1e9d27c935f\worker-6) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-41654e9b-bb35-40c4-9924-b1e9d27c935f\worker-8) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-41654e9b-bb35-40c4-9924-b1e9d27c935f\worker-7) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-0) node scripts/run-tests.mjs
+src/validacion.ts:7 === -> !==
+src/validacion.ts:7 && -> ||
+src/validacion.ts:7 && -> ||
+src/validacion.ts:7 >= -> >
+src/validacion.ts:7 0 -> 1
+src/validacion.ts:12 === -> !==
+src/validacion.ts:12 && -> ||
+src/validacion.ts:13 && -> ||
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-3) node scripts/run-tests.mjssrc/validacion.ts:14 >= -> >+ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-2) node scripts/run-tests.mjs
+
+
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-0) node scripts/run-tests.mjs
+src/validacion.ts:14 && -> ||
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-5) node scripts/run-tests.mjs+ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-1) node scripts/run-tests.mjs
+src/validacion.ts:15 <= -> <
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-6) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-4) node scripts/run-tests.mjs
+src/validacion.ts:24 delete !
+src/validacion.ts:27 delete !
+
+src/validacion.ts:30 !== -> ===
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-7) node scripts/run-tests.mjs
+src/validacion.ts:30 && -> ||+ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-10) node scripts/run-tests.mjs
+
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-8) node scripts/run-tests.mjs
+src/validacion.ts:30 <= -> <
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-9) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-12) node scripts/run-tests.mjs+ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-13) node scripts/run-tests.mjs+ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-11) node scripts/run-tests.mjs
+
+
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-14) node scripts/run-tests.mjs
++ (C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\target\mutation-workers\run-396a9263-0d63-4439-be1b-b688522ac6c3\worker-15) node scripts/run-tests.mjs
+Wrote C:/Users/Jorge/.t3/scratch/2026-12-07-hace-esta-tarea-y-subila-52262aaf/.metrics/mutate/motor.MotorAlertas.edn
+Wrote C:/Users/Jorge/.t3/scratch/2026-12-07-hace-esta-tarea-y-subila-52262aaf/.metrics/mutate/motor.MotorAlertas.edn
+Wrote C:/Users/Jorge/.t3/scratch/2026-12-07-hace-esta-tarea-y-subila-52262aaf/.metrics/mutate/motor.MotorAlertas.edn
+Wrote C:/Users/Jorge/.t3/scratch/2026-12-07-hace-esta-tarea-y-subila-52262aaf/.metrics/mutate/transiciones.edn
+Wrote C:/Users/Jorge/.t3/scratch/2026-12-07-hace-esta-tarea-y-subila-52262aaf/.metrics/mutate/motor.MotorAlertas.edn
+Wrote C:/Users/Jorge/.t3/scratch/2026-12-07-hace-esta-tarea-y-subila-52262aaf/.metrics/mutate/transiciones.edn
+Wrote C:/Users/Jorge/.t3/scratch/2026-12-07-hace-esta-tarea-y-subila-52262aaf/.metrics/mutate/validacion.edn

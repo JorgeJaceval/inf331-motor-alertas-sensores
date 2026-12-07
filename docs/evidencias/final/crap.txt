@@ -1,0 +1,15 @@
+CRAP Report
+===========
+Languages: typescript
+
+Function                       Namespace                             CC    Cov%     CRAP
+----------------------------------------------------------------------------------------
+validarLectura                 validacion                             5 100.0%      5.0
+procesarLectura                motor.MotorAlertas                     4 100.0%      4.0
+esTemperaturaValida            validacion                             4 100.0%      4.0
+constructor                    motor.MotorAlertas                     3 100.0%      3.0
+evaluarTransicion              transiciones                           3 100.0%      3.0
+esInstanteValido               validacion                             3 100.0%      3.0
+consultarEstado                motor.MotorAlertas                     2 100.0%      2.0
+cumpleUmbral                   transiciones                           2 100.0%      2.0
+Wrote C:\Users\Jorge\.t3\scratch\2026-12-07-hace-esta-tarea-y-subila-52262aaf\.metrics\crap.edn

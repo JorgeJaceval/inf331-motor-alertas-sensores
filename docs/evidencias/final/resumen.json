@@ -1,0 +1,217 @@
+{
+  "fecha": "2026-12-07T17:44:54.914Z",
+  "typecheckOk": true,
+  "aceptacion": {
+    "aprobados": 45,
+    "totales": 45
+  },
+  "cobertura": {
+    "lines": {
+      "total": 47,
+      "covered": 47,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 47,
+      "covered": 47,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 9,
+      "covered": 9,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 31,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": "Unknown"
+    }
+  },
+  "crap": {
+    "totalFunciones": 8,
+    "sinCobertura": 0,
+    "conCrapMayorIgual10": 0,
+    "maxCrap": 5,
+    "entries": [
+      {
+        "name": "validarLectura",
+        "namespace": "validacion",
+        "complexity": 5,
+        "coverage": 100,
+        "crap": 5
+      },
+      {
+        "name": "procesarLectura",
+        "namespace": "motor.MotorAlertas",
+        "complexity": 4,
+        "coverage": 100,
+        "crap": 4
+      },
+      {
+        "name": "esTemperaturaValida",
+        "namespace": "validacion",
+        "complexity": 4,
+        "coverage": 100,
+        "crap": 4
+      },
+      {
+        "name": "constructor",
+        "namespace": "motor.MotorAlertas",
+        "complexity": 3,
+        "coverage": 100,
+        "crap": 3
+      },
+      {
+        "name": "evaluarTransicion",
+        "namespace": "transiciones",
+        "complexity": 3,
+        "coverage": 100,
+        "crap": 3
+      },
+      {
+        "name": "esInstanteValido",
+        "namespace": "validacion",
+        "complexity": 3,
+        "coverage": 100,
+        "crap": 3
+      },
+      {
+        "name": "consultarEstado",
+        "namespace": "motor.MotorAlertas",
+        "complexity": 2,
+        "coverage": 100,
+        "crap": 2
+      },
+      {
+        "name": "cumpleUmbral",
+        "namespace": "transiciones",
+        "complexity": 2,
+        "coverage": 100,
+        "crap": 2
+      }
+    ]
+  },
+  "duplicacion": {
+    "umbral": 0.8,
+    "minLines": 4,
+    "minNodes": 20,
+    "candidatosPendientes": 0,
+    "candidates": []
+  },
+  "mutacion": {
+    "exitCode": 0,
+    "killed": 35,
+    "survived": 0,
+    "uncovered": 0,
+    "sites": 35,
+    "forms": [
+      {
+        "id": "defn/constructor",
+        "kind": "defn",
+        "file": "src/motor.ts",
+        "line": 20,
+        "end-line": 31,
+        "hash": "cb5227dbc040792f6d0866e227b94045dcd967d9bcae4b26601aac1b9d7f7d68",
+        "killed": 2,
+        "survived": 0,
+        "uncovered": 0,
+        "sites": 2
+      },
+      {
+        "id": "defn/procesarLectura",
+        "kind": "defn",
+        "file": "src/motor.ts",
+        "line": 33,
+        "end-line": 63,
+        "hash": "48257451f3142fcb3ef963e7c72c0093528c776be5117d2755300e152e580337",
+        "killed": 7,
+        "survived": 0,
+        "uncovered": 0,
+        "sites": 7
+      },
+      {
+        "id": "defn/consultarEstado",
+        "kind": "defn",
+        "file": "src/motor.ts",
+        "line": 65,
+        "end-line": 76,
+        "hash": "a93aa95fe3448d0292aa5df17bb322975dd05d27c64688f6aee9553176f58a49",
+        "killed": 1,
+        "survived": 0,
+        "uncovered": 0,
+        "sites": 1
+      },
+      {
+        "id": "defn/cumpleUmbral",
+        "kind": "defn",
+        "file": "src/transiciones.ts",
+        "line": 28,
+        "end-line": 33,
+        "hash": "a25939317a9d0d42264a4a044afc1e27e45322510117312bf89867275ba85a19",
+        "killed": 3,
+        "survived": 0,
+        "uncovered": 0,
+        "sites": 3
+      },
+      {
+        "id": "defn/evaluarTransicion",
+        "kind": "defn",
+        "file": "src/transiciones.ts",
+        "line": 35,
+        "end-line": 61,
+        "hash": "ace1d9481758055a16f6e6f3337d331f1ca69cb704c01d3da8353b49465c570e",
+        "killed": 6,
+        "survived": 0,
+        "uncovered": 0,
+        "sites": 6
+      },
+      {
+        "id": "defn/esInstanteValido",
+        "kind": "defn",
+        "file": "src/validacion.ts",
+        "line": 6,
+        "end-line": 8,
+        "hash": "641b12666950641f4a8ada8b475d510de4c16cf4551ce681d52a804bfe80ac96",
+        "killed": 5,
+        "survived": 0,
+        "uncovered": 0,
+        "sites": 5
+      },
+      {
+        "id": "defn/esTemperaturaValida",
+        "kind": "defn",
+        "file": "src/validacion.ts",
+        "line": 10,
+        "end-line": 17,
+        "hash": "dae09750d847cc01819bfeb4d299fb048a40589f2383ce6ab765bdac78213951",
+        "killed": 6,
+        "survived": 0,
+        "uncovered": 0,
+        "sites": 6
+      },
+      {
+        "id": "defn/validarLectura",
+        "kind": "defn",
+        "file": "src/validacion.ts",
+        "line": 19,
+        "end-line": 34,
+        "hash": "45b7fb0fff52791aefaad2936b7814e7e35e51e99f18c967e6b5cb479f607488",
+        "killed": 5,
+        "survived": 0,
+        "uncovered": 0,
+        "sites": 5
+      }
+    ]
+  },
+  "fallos": []
+}

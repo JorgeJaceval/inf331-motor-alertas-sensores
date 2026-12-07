@@ -1,0 +1,32 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mC:/Users/Jorge/.t3/scratch/2026-12-07-hace-esta-tarea-y-subila-52262aaf[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m tests/motor.test.ts[2m > [22mMotorAlertas[2m > [22minicia cada sensor en estado NORMAL sin lecturas ni eventos aunque se repita en el registro[32m 2[2mms[22m[39m
+ [32m✓[39m tests/motor.test.ts[2m > [22mMotorAlertas[2m > [22mabre una alerta exactamente con tres lecturas >= 80 y no duplica aperturas[32m 1[2mms[22m[39m
+ [32m✓[39m tests/motor.test.ts[2m > [22mMotorAlertas[2m > [22mreinicia la racha de activacion si llega una lectura menor a 80[32m 0[2mms[22m[39m
+ [32m✓[39m tests/motor.test.ts[2m > [22mMotorAlertas[2m > [22mcierra la alerta con dos lecturas <= 75 y reinicia la recuperacion con una > 75[32m 0[2mms[22m[39m
+ [32m✓[39m tests/motor.test.ts[2m > [22mMotorAlertas[2m > [22mmantiene el estado actual en la zona intermedia (75, 80)[32m 0[2mms[22m[39m
+ [32m✓[39m tests/motor.test.ts[2m > [22mMotorAlertas[2m > [22macepta los limites exactos de temperatura -40 y 150 y rechaza fuera de rango[32m 0[2mms[22m[39m
+ [32m✓[39m tests/motor.test.ts[2m > [22mMotorAlertas[2m > [22mrechaza sensores desconocidos, instantes invalidos y orden temporal sin efectos secundarios[32m 0[2mms[22m[39m
+ [32m✓[39m tests/motor.test.ts[2m > [22mMotorAlertas[2m > [22maisla episodios sucesivos, sensores, instancias y copias de snapshot[32m 0[2mms[22m[39m
+ [32m✓[39m tests/propiedades.test.ts[2m > [22mPropiedades del motor de alertas (Seccion 10)[2m > [22m1. Una lectura rechazada conserva todo el estado observable y futuras transiciones[32m 16[2mms[22m[39m
+ [32m✓[39m tests/propiedades.test.ts[2m > [22mPropiedades del motor de alertas (Seccion 10)[2m > [22m2 y 3. Nunca hay cierre sin apertura previa y aperturas/cierres se alternan por sensor[32m 6[2mms[22m[39m
+ [32m✓[39m tests/propiedades.test.ts[2m > [22mPropiedades del motor de alertas (Seccion 10)[2m > [22m4. Intercalar lecturas de otros sensores no altera los eventos ni el estado propio[32m 10[2mms[22m[39m
+ [32m✓[39m tests/propiedades.test.ts[2m > [22mPropiedades del motor de alertas (Seccion 10)[2m > [22m5. Dos motores nuevos con la misma secuencia producen resultados identicos[32m 8[2mms[22m[39m
+ [32m✓[39m tests/propiedades.test.ts[2m > [22mPropiedades del motor de alertas (Seccion 10)[2m > [22m6. Consultar estado no altera el resultado de operaciones futuras[32m 10[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 14:44:41
+[2m   Duration [22m 275ms[2m (transform 56ms, setup 0ms, import 109ms, tests 56ms, environment 0ms)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-----------------|---------|----------|---------|---------|-------------------
+File             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------------|---------|----------|---------|---------|-------------------
+All files        |     100 |      100 |     100 |     100 |                   
+ motor.ts        |     100 |      100 |     100 |     100 |                   
+ transiciones.ts |     100 |      100 |     100 |     100 |                   
+ validacion.ts   |     100 |      100 |     100 |     100 |                   
+-----------------|---------|----------|---------|---------|-------------------
