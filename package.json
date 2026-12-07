@@ -1,0 +1,25 @@
+{
+  "name": "inf331-motor-alertas-sensores",
+  "version": "1.0.0",
+  "description": "Motor determinista de alertas para sensores con aceptacion BDD, cobertura, CRAP, duplicacion y mutation testing.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:aceptacion": "node scripts/run-aceptacion.mjs",
+    "test:unit": "vitest run",
+    "test:cobertura": "vitest run --coverage",
+    "test:mutacion": "node scripts/run-tests.mjs",
+    "setup:herramientas": "node scripts/setup-herramientas.mjs",
+    "pipeline": "node scripts/pipeline.mjs"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.7.0",
+    "@types/node": "^22.15.3",
+    "@vitest/coverage-v8": "^4.1.0",
+    "fast-check": "^4.6.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0"
+  }
+}
