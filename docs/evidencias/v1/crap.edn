@@ -1,0 +1,6 @@
+{:entries [
+  {:name "procesarLectura", :namespace "motor.MotorAlertas", :complexity 16, :coverage 92.5926, :crap 16.104}
+  {:name "constructor", :namespace "motor.MotorAlertas", :complexity 3, :coverage 50.0, :crap 4.125}
+  {:name "consultarEstado", :namespace "motor.MotorAlertas", :complexity 2, :coverage 100.0, :crap 2.0}
+  {:name "rechazo", :namespace "motor", :complexity 1, :coverage 100.0, :crap 1.0}
+]}
