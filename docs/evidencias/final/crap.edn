@@ -1,0 +1,10 @@
+{:entries [
+  {:name "validarLectura", :namespace "validacion", :complexity 5, :coverage 100.0, :crap 5.0}
+  {:name "procesarLectura", :namespace "motor.MotorAlertas", :complexity 4, :coverage 100.0, :crap 4.0}
+  {:name "esTemperaturaValida", :namespace "validacion", :complexity 4, :coverage 100.0, :crap 4.0}
+  {:name "constructor", :namespace "motor.MotorAlertas", :complexity 3, :coverage 100.0, :crap 3.0}
+  {:name "evaluarTransicion", :namespace "transiciones", :complexity 3, :coverage 100.0, :crap 3.0}
+  {:name "esInstanteValido", :namespace "validacion", :complexity 3, :coverage 100.0, :crap 3.0}
+  {:name "consultarEstado", :namespace "motor.MotorAlertas", :complexity 2, :coverage 100.0, :crap 2.0}
+  {:name "cumpleUmbral", :namespace "transiciones", :complexity 2, :coverage 100.0, :crap 2.0}
+]}

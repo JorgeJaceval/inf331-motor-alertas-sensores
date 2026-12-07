@@ -1,0 +1,4 @@
+45 scenarios (45 passed)
+256 steps (256 passed)
+0m00.028s (executing steps: 0m00.003s)
+This Node.js version (v26.13.0) has not been tested with this version of Cucumber; it should work normally, but please raise an issue if you see anything unexpected.

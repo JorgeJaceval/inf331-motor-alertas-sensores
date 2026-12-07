@@ -1,0 +1,4767 @@
+[
+  {
+    "description": "  Como operador de supervisión térmica\n  Quiero que un sensor pase a estado ALERTA solo tras tres lecturas válidas consecutivas de 80 °C o más\n  Para evitar alarmas por lecturas altas aisladas",
+    "elements": [
+      {
+        "description": "",
+        "id": "activación-de-alertas-por-lecturas-consecutivas;un-sensor-recién-registrado-comienza-en-estado-normal-sin-eventos",
+        "keyword": "Escenario",
+        "line": 7,
+        "name": "Un sensor recién registrado comienza en estado NORMAL sin eventos",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 332899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 9,
+            "name": "consulto el estado del sensor \"S1\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:70"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 64299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 10,
+            "name": "el sensor \"S1\" permanece en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 73200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 11,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 37900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 12,
+            "name": "el sensor \"S1\" registra 0 eventos acumulados",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:190"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 49399
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "activación-de-alertas-por-lecturas-consecutivas;dos-lecturas-altas-consecutivas-no-abren-alerta",
+        "keyword": "Escenario",
+        "line": 14,
+        "name": "Dos lecturas altas consecutivas no abren alerta",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 15,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 27300
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "85"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 16,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 212300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 20,
+            "name": "la última lectura fue aceptada",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:197"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 28400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 21,
+            "name": "el sensor \"S1\" permanece en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 44499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 22,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 26799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 23,
+            "name": "el sensor \"S1\" registra 0 eventos acumulados",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:190"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 46199
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "activación-de-alertas-por-lecturas-consecutivas;tres-lecturas-consecutivas-exactamente-en-80-°c-abren-una-alerta",
+        "keyword": "Escenario",
+        "line": 25,
+        "name": "Tres lecturas consecutivas exactamente en 80 °C abren una alerta",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 26,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 18599
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "80"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 27,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 38399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 32,
+            "name": "la última lectura fue aceptada",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:197"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 33,
+            "name": "el sensor \"S1\" queda en estado ALERTA",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 24000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 34,
+            "name": "la última lectura emitió exactamente el evento \"ALERTA_ABIERTA\" para \"S1\" en el instante 3",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:221"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 477399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 35,
+            "name": "el sensor \"S1\" registra 1 evento acumulado",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:190"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 34700
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "activación-de-alertas-por-lecturas-consecutivas;una-lectura-normal-interrumpe-la-activación",
+        "keyword": "Escenario",
+        "line": 37,
+        "name": "Una lectura normal interrumpe la activación",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 38,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 24199
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "81"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "79"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "5",
+                      "82"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 39,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 32500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 46,
+            "name": "el sensor \"S1\" permanece en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 9700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 47,
+            "name": "no se ha emitido ningún evento para \"S1\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:235"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 21499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 48,
+            "name": "el sensor \"S1\" procesa una temperatura de 80 en el instante 6",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 27799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 49,
+            "name": "el sensor \"S1\" queda en estado ALERTA",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 50,
+            "name": "la última lectura emitió exactamente el evento \"ALERTA_ABIERTA\" para \"S1\" en el instante 6",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:221"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 19299
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "activación-de-alertas-por-lecturas-consecutivas;una-lectura-apenas-por-debajo-de-80-°c-reinicia-la-racha-de-activación",
+        "keyword": "Escenario",
+        "line": 52,
+        "name": "Una lectura apenas por debajo de 80 °C reinicia la racha de activación",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 53,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 14500
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "81"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "79.9"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "5",
+                      "84"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 54,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 26600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 61,
+            "name": "el sensor \"S1\" permanece en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 62,
+            "name": "no se ha emitido ningún evento para \"S1\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:235"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7200
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "activación-de-alertas-por-lecturas-consecutivas;lecturas-altas-prolongadas-en-estado-alerta-no-emiten-aperturas-duplicadas",
+        "keyword": "Escenario",
+        "line": 64,
+        "name": "Lecturas altas prolongadas en estado ALERTA no emiten aperturas duplicadas",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 65,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 15599
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "82"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "85"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "90"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "5",
+                      "110"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "6",
+                      "150"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 66,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 21100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 74,
+            "name": "el sensor \"S1\" queda en estado ALERTA",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 75,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 76,
+            "name": "el sensor \"S1\" registra 1 evento acumulado",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:190"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6999
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "activación-de-alertas-por-lecturas-consecutivas;un-intervalo-largo-entre-lecturas-válidas-no-reinicia-la-activación",
+        "keyword": "Escenario",
+        "line": 78,
+        "name": "Un intervalo largo entre lecturas válidas no reinicia la activación",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 79,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 13399
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "10000",
+                      "81"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "500000",
+                      "80"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 80,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 12600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 85,
+            "name": "el sensor \"S1\" queda en estado ALERTA",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 86,
+            "name": "la última lectura emitió exactamente el evento \"ALERTA_ABIERTA\" para \"S1\" en el instante 500000",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:221"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 20300
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "activación-de-alertas-por-lecturas-consecutivas",
+    "line": 2,
+    "keyword": "Característica",
+    "name": "Activación de alertas por lecturas consecutivas",
+    "tags": [],
+    "uri": "features\\activacion.feature"
+  },
+  {
+    "description": "  Como operador de supervisión térmica\n  Quiero que cada episodio de alerta comience una secuencia limpia tras abrirse o cerrarse\n  Para que lecturas de un episodio anterior no contaminen el siguiente",
+    "elements": [
+      {
+        "description": "",
+        "id": "episodios-sucesivos-y-aislamiento-entre-apertura-y-cierre;la-lectura-que-abre-una-alerta-no-cuenta-para-iniciar-la-recuperación",
+        "keyword": "Escenario",
+        "line": 7,
+        "name": "La lectura que abre una alerta no cuenta para iniciar la recuperación",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 10800
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "81"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "82"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "75"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 9,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 13399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 15,
+            "name": "el sensor \"S1\" permanece en estado ALERTA",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 16,
+            "name": "el sensor \"S1\" registra 1 evento acumulado",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:190"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6599
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "episodios-sucesivos-y-aislamiento-entre-apertura-y-cierre;la-lectura-que-cierra-una-alerta-no-cuenta-para-la-siguiente-activación",
+        "keyword": "Escenario",
+        "line": 18,
+        "name": "La lectura que cierra una alerta no cuenta para la siguiente activación",
+        "steps": [
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "81"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "82"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Dado ",
+            "line": 19,
+            "name": "que el sensor \"S1\" abrió una alerta con estas lecturas:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:39"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 49300
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "75"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "5",
+                      "74"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "6",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "7",
+                      "81"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 24,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 12200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 30,
+            "name": "el sensor \"S1\" permanece en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 31,
+            "name": "el sensor \"S1\" registra 2 eventos acumulados",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:190"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 32,
+            "name": "el sensor \"S1\" procesa una temperatura de 80 en el instante 8",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 33,
+            "name": "el sensor \"S1\" queda en estado ALERTA",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 34,
+            "name": "la última lectura emitió exactamente el evento \"ALERTA_ABIERTA\" para \"S1\" en el instante 8",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:221"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 23299
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "episodios-sucesivos-y-aislamiento-entre-apertura-y-cierre;dos-episodios-completos-sucesivos-emiten-aperturas-y-cierres-alternados",
+        "keyword": "Escenario",
+        "line": 36,
+        "name": "Dos episodios completos sucesivos emiten aperturas y cierres alternados",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 37,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 16499
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "82"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "84"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "75"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "5",
+                      "70"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "6",
+                      "81"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "7",
+                      "83"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "8",
+                      "85"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "9",
+                      "75"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "10",
+                      "75"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 38,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 31199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 50,
+            "name": "el sensor \"S1\" queda en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7500
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "tipo",
+                      "instante"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "ALERTA_ABIERTA",
+                      "3"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "ALERTA_CERRADA",
+                      "5"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "ALERTA_ABIERTA",
+                      "8"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "ALERTA_CERRADA",
+                      "10"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Y ",
+            "line": 51,
+            "name": "los eventos acumulados de \"S1\" son exactamente:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:239"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 59399
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "episodios-sucesivos-y-aislamiento-entre-apertura-y-cierre",
+    "line": 2,
+    "keyword": "Característica",
+    "name": "Episodios sucesivos y aislamiento entre apertura y cierre",
+    "tags": [],
+    "uri": "features\\episodios_sucesivos.feature"
+  },
+  {
+    "description": "  Como operador de múltiples equipos\n  Quiero que cada sensor valide su orden temporal sin interferir con otros sensores ni instancias\n  Para garantizar resultados deterministas y aislados",
+    "elements": [
+      {
+        "description": "",
+        "id": "orden-temporal-por-sensor-e-independencia-entre-sensores-e-instancias;se-rechaza-un-instante-repetido-después-de-aceptarse-el-instante-cero",
+        "keyword": "Escenario",
+        "line": 7,
+        "name": "Se rechaza un instante repetido después de aceptarse el instante cero",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 12699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 9,
+            "name": "el sensor \"S1\" procesa una temperatura de 80 en el instante 0",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 10,
+            "name": "el sensor \"S1\" procesa una temperatura de 81 en el instante 0",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 11,
+            "name": "la última lectura fue rechazada por \"ORDEN_TEMPORAL_INVALIDO\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 20099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 12,
+            "name": "el último instante aceptado del sensor \"S1\" es 0",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 13,
+            "name": "el sensor \"S1\" permanece en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5999
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "orden-temporal-por-sensor-e-independencia-entre-sensores-e-instancias;se-rechaza-un-instante-anterior-al-último-aceptado-sin-cortar-la-racha",
+        "keyword": "Escenario",
+        "line": 15,
+        "name": "Se rechaza un instante anterior al último aceptado sin cortar la racha",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 16,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7499
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "5",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "10",
+                      "81"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 17,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 9599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 21,
+            "name": "el sensor \"S1\" procesa una temperatura de 10 en el instante 4",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 22,
+            "name": "la última lectura fue rechazada por \"ORDEN_TEMPORAL_INVALIDO\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 23,
+            "name": "el último instante aceptado del sensor \"S1\" es 10",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 24,
+            "name": "el sensor \"S1\" procesa una temperatura de 80 en el instante 11",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 25,
+            "name": "la última lectura fue aceptada",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:197"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 26,
+            "name": "el sensor \"S1\" queda en estado ALERTA",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 27,
+            "name": "la última lectura emitió exactamente el evento \"ALERTA_ABIERTA\" para \"S1\" en el instante 11",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:221"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 14599
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "orden-temporal-por-sensor-e-independencia-entre-sensores-e-instancias;dos-sensores-distintos-pueden-recibir-lecturas-en-el-mismo-instante",
+        "keyword": "Escenario",
+        "line": 29,
+        "name": "Dos sensores distintos pueden recibir lecturas en el mismo instante",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 30,
+            "name": "un motor inicializado con los sensores \"S1\" y \"S2\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:55"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 21899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 31,
+            "name": "el sensor \"S1\" procesa una temperatura de 80 en el instante 1",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 32,
+            "name": "el sensor \"S2\" procesa una temperatura de 20 en el instante 1",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 33,
+            "name": "la última lectura fue aceptada",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:197"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 34,
+            "name": "el último instante aceptado del sensor \"S1\" es 1",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 35,
+            "name": "el último instante aceptado del sensor \"S2\" es 1",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6799
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "orden-temporal-por-sensor-e-independencia-entre-sensores-e-instancias;lecturas-intercaladas-mantienen-independientes-los-estados-de-cada-sensor",
+        "keyword": "Escenario",
+        "line": 37,
+        "name": "Lecturas intercaladas mantienen independientes los estados de cada sensor",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 38,
+            "name": "un motor inicializado con los sensores \"S1\" y \"S2\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:55"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 16700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 39,
+            "name": "el sensor \"S1\" procesa una temperatura de 80 en el instante 1",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 12000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 40,
+            "name": "el sensor \"S2\" procesa una temperatura de 20 en el instante 2",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 41,
+            "name": "el sensor \"S1\" procesa una temperatura de 81 en el instante 3",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 42,
+            "name": "el sensor \"S2\" procesa una temperatura de 22 en el instante 4",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 43,
+            "name": "el sensor \"S2\" procesa una temperatura de 25 en el instante 5",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 44,
+            "name": "el sensor \"S1\" procesa una temperatura de 82 en el instante 6",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 45,
+            "name": "el sensor \"S1\" queda en estado ALERTA",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 46,
+            "name": "el sensor \"S1\" registra 1 evento acumulado",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:190"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 47,
+            "name": "el sensor \"S2\" permanece en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 48,
+            "name": "el sensor \"S2\" registra 0 eventos acumulados",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:190"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5800
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "orden-temporal-por-sensor-e-independencia-entre-sensores-e-instancias;dos-instancias-del-motor-son-independientes-entre-sí",
+        "keyword": "Escenario",
+        "line": 50,
+        "name": "Dos instancias del motor son independientes entre sí",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 51,
+            "name": "un motor principal con el sensor \"S1\" y un motor secundario con el sensor \"S1\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 23099
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "81"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "82"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 52,
+            "name": "el motor principal procesa para \"S1\" estas lecturas:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:130"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 31299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 57,
+            "name": "el motor secundario procesa para \"S1\" una temperatura de 80 en el instante 1",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:143"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 17300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 58,
+            "name": "en el motor principal el sensor \"S1\" queda en estado ALERTA",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:174"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 26299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 59,
+            "name": "en el motor secundario el sensor \"S1\" permanece en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:174"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 9099
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "orden-temporal-por-sensor-e-independencia-entre-sensores-e-instancias;consultar-el-estado-no-altera-las-futuras-transiciones-ni-expone-estado-mutable",
+        "keyword": "Escenario",
+        "line": 61,
+        "name": "Consultar el estado no altera las futuras transiciones ni expone estado mutable",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 62,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8299
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "81"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 63,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 10499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 67,
+            "name": "consulto y manipulo externamente la copia de estado del sensor \"S1\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:155"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 19400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 68,
+            "name": "el sensor \"S1\" procesa una temperatura de 82 en el instante 3",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 69,
+            "name": "el sensor \"S1\" queda en estado ALERTA",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 70,
+            "name": "la última lectura emitió exactamente el evento \"ALERTA_ABIERTA\" para \"S1\" en el instante 3",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:221"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 14300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 71,
+            "name": "el sensor \"S1\" registra 1 evento acumulado",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:190"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7200
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "orden-temporal-por-sensor-e-independencia-entre-sensores-e-instancias",
+    "line": 2,
+    "keyword": "Característica",
+    "name": "Orden temporal por sensor e independencia entre sensores e instancias",
+    "tags": [],
+    "uri": "features\\orden_temporal_e_independencia.feature"
+  },
+  {
+    "description": "  Como operador de supervisión térmica\n  Quiero que una alerta se cierre solo tras dos lecturas válidas consecutivas de 75 °C o menos\n  Para confirmar que el equipo volvió a una temperatura segura",
+    "elements": [
+      {
+        "description": "",
+        "id": "recuperación-de-alertas-e-histéresis;una-sola-lectura-igual-o-menor-a-75-°c-no-cierra-la-alerta",
+        "keyword": "Escenario",
+        "line": 7,
+        "name": "Una sola lectura igual o menor a 75 °C no cierra la alerta",
+        "steps": [
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "81"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "82"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "que el sensor \"S1\" abrió una alerta con estas lecturas:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:39"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 15699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 13,
+            "name": "el sensor \"S1\" procesa una temperatura de 75 en el instante 4",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 14,
+            "name": "la última lectura fue aceptada",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:197"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 15,
+            "name": "el sensor \"S1\" permanece en estado ALERTA",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 16,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4599
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "recuperación-de-alertas-e-histéresis;dos-lecturas-consecutivas-exactamente-en-75-°c-cierran-la-alerta",
+        "keyword": "Escenario",
+        "line": 18,
+        "name": "Dos lecturas consecutivas exactamente en 75 °C cierran la alerta",
+        "steps": [
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "81"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "82"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Dado ",
+            "line": 19,
+            "name": "que el sensor \"S1\" abrió una alerta con estas lecturas:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:39"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 11700
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "75"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "5",
+                      "75"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 24,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 28,
+            "name": "el sensor \"S1\" queda en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 29,
+            "name": "la última lectura emitió exactamente el evento \"ALERTA_CERRADA\" para \"S1\" en el instante 5",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:221"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 11999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 30,
+            "name": "el sensor \"S1\" registra 2 eventos acumulados",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:190"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7600
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "recuperación-de-alertas-e-histéresis;una-lectura-superior-a-75-°c-interrumpe-la-recuperación",
+        "keyword": "Escenario",
+        "line": 32,
+        "name": "Una lectura superior a 75 °C interrumpe la recuperación",
+        "steps": [
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "81"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "82"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Dado ",
+            "line": 33,
+            "name": "que el sensor \"S1\" abrió una alerta con estas lecturas:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:39"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 11900
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "74"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "5",
+                      "75.1"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "6",
+                      "75"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 38,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 43,
+            "name": "el sensor \"S1\" permanece en estado ALERTA",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 44,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 45,
+            "name": "el sensor \"S1\" procesa una temperatura de 70 en el instante 7",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 46,
+            "name": "el sensor \"S1\" queda en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 47,
+            "name": "la última lectura emitió exactamente el evento \"ALERTA_CERRADA\" para \"S1\" en el instante 7",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:221"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 14599
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "recuperación-de-alertas-e-histéresis;zona-de-histéresis-entre-75-°c-y-80-°c-conserva-el-estado-actual",
+        "keyword": "Escenario",
+        "line": 49,
+        "name": "Zona de histéresis entre 75 °C y 80 °C conserva el estado actual",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 50,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8199
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "76"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "78.5"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "79.9"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 51,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 9199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 56,
+            "name": "el sensor \"S1\" permanece en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 57,
+            "name": "no se ha emitido ningún evento para \"S1\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:235"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7099
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "5",
+                      "81"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "6",
+                      "82"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "7",
+                      "76"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "8",
+                      "79.9"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "9",
+                      "75.1"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 58,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 10400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 66,
+            "name": "el sensor \"S1\" permanece en estado ALERTA",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 67,
+            "name": "el sensor \"S1\" registra 1 evento acumulado",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:190"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6700
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "recuperación-de-alertas-e-histéresis;lecturas-bajas-en-estado-normal-no-emiten-eventos-de-cierre",
+        "keyword": "Escenario",
+        "line": 69,
+        "name": "Lecturas bajas en estado NORMAL no emiten eventos de cierre",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 70,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6799
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "20"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "0"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "-40"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 71,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 76,
+            "name": "el sensor \"S1\" permanece en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 77,
+            "name": "el último instante aceptado del sensor \"S1\" es 3",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 78,
+            "name": "no se ha emitido ningún evento para \"S1\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:235"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6300
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "recuperación-de-alertas-e-histéresis;secuencia-completa-de-activación,-interrupción-y-recuperación",
+        "keyword": "Escenario",
+        "line": 80,
+        "name": "Secuencia completa de activación, interrupción y recuperación",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 81,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6200
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura",
+                      "estadoEsperado",
+                      "eventoEsperado"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80",
+                      "NORMAL",
+                      "ninguno"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "82",
+                      "NORMAL",
+                      "ninguno"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "79",
+                      "NORMAL",
+                      "ninguno"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "80",
+                      "NORMAL",
+                      "ninguno"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "5",
+                      "81",
+                      "NORMAL",
+                      "ninguno"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "6",
+                      "83",
+                      "ALERTA",
+                      "ALERTA_ABIERTA"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "7",
+                      "85",
+                      "ALERTA",
+                      "ninguno"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "8",
+                      "75",
+                      "ALERTA",
+                      "ninguno"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "9",
+                      "76",
+                      "ALERTA",
+                      "ninguno"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "10",
+                      "75",
+                      "ALERTA",
+                      "ninguno"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "11",
+                      "74",
+                      "NORMAL",
+                      "ALERTA_CERRADA"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 82,
+            "name": "el sensor \"S1\" procesa la secuencia completa con el estado esperado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:105"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 63600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 95,
+            "name": "el sensor \"S1\" registra 2 eventos acumulados",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:190"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 18299
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "recuperación-de-alertas-e-histéresis",
+    "line": 2,
+    "keyword": "Característica",
+    "name": "Recuperación de alertas e histéresis",
+    "tags": [],
+    "uri": "features\\recuperacion.feature"
+  },
+  {
+    "description": "  Como sistema de supervisión determinista\n  Quiero rechazar sensores desconocidos, instantes inválidos y temperaturas inválidas o fuera de rango\n  Para que ninguna entrada corrupta altere el estado del motor",
+    "elements": [
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechaza-una-lectura-de-un-sensor-no-registrado",
+        "keyword": "Escenario",
+        "line": 7,
+        "name": "Se rechaza una lectura de un sensor no registrado",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 9,
+            "name": "el sensor \"S2\" procesa una temperatura de 85 en el instante 1",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 9199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 10,
+            "name": "la última lectura fue rechazada por \"SENSOR_NO_REGISTRADO\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 11,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 12,
+            "name": "el sensor \"S1\" permanece en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 19000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 13,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6999
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;la-primera-lectura-aceptada-de-un-sensor-puede-tener-instante-cero",
+        "keyword": "Escenario",
+        "line": 15,
+        "name": "La primera lectura aceptada de un sensor puede tener instante cero",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 16,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 17,
+            "name": "el sensor \"S1\" procesa una temperatura de 80 en el instante 0",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 18,
+            "name": "la última lectura fue aceptada",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:197"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 19,
+            "name": "el último instante aceptado del sensor \"S1\" es 0",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5499
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-instantes-inválidos-sin-conversión-implícita",
+        "keyword": "Esquema del escenario",
+        "line": 30,
+        "name": "Se rechazan instantes inválidos sin conversión implícita",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 22,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 23,
+            "name": "el sensor \"S1\" procesa el instante bruto -1 y la temperatura bruta 25",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 36399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 24,
+            "name": "la última lectura fue rechazada por \"INSTANTE_INVALIDO\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 25,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 26,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6399
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-instantes-inválidos-sin-conversión-implícita",
+        "keyword": "Esquema del escenario",
+        "line": 31,
+        "name": "Se rechazan instantes inválidos sin conversión implícita",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 22,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 23,
+            "name": "el sensor \"S1\" procesa el instante bruto 1.5 y la temperatura bruta 25",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 9300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 24,
+            "name": "la última lectura fue rechazada por \"INSTANTE_INVALIDO\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 25,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 26,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6900
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-instantes-inválidos-sin-conversión-implícita",
+        "keyword": "Esquema del escenario",
+        "line": 32,
+        "name": "Se rechazan instantes inválidos sin conversión implícita",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 22,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 23,
+            "name": "el sensor \"S1\" procesa el instante bruto NaN y la temperatura bruta 25",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 24,
+            "name": "la última lectura fue rechazada por \"INSTANTE_INVALIDO\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 25,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 26,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5300
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-instantes-inválidos-sin-conversión-implícita",
+        "keyword": "Esquema del escenario",
+        "line": 33,
+        "name": "Se rechazan instantes inválidos sin conversión implícita",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 22,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 23,
+            "name": "el sensor \"S1\" procesa el instante bruto Infinity y la temperatura bruta 25",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 24,
+            "name": "la última lectura fue rechazada por \"INSTANTE_INVALIDO\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 25,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 26,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5600
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-instantes-inválidos-sin-conversión-implícita",
+        "keyword": "Esquema del escenario",
+        "line": 34,
+        "name": "Se rechazan instantes inválidos sin conversión implícita",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 22,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 23,
+            "name": "el sensor \"S1\" procesa el instante bruto \"5\" y la temperatura bruta 25",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 24,
+            "name": "la última lectura fue rechazada por \"INSTANTE_INVALIDO\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 25,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 26,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 14900
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-instantes-inválidos-sin-conversión-implícita",
+        "keyword": "Esquema del escenario",
+        "line": 35,
+        "name": "Se rechazan instantes inválidos sin conversión implícita",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 22,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 9599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 23,
+            "name": "el sensor \"S1\" procesa el instante bruto true y la temperatura bruta 25",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 9400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 24,
+            "name": "la última lectura fue rechazada por \"INSTANTE_INVALIDO\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 25,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 26,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5800
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-instantes-inválidos-sin-conversión-implícita",
+        "keyword": "Esquema del escenario",
+        "line": 36,
+        "name": "Se rechazan instantes inválidos sin conversión implícita",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 22,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 23,
+            "name": "el sensor \"S1\" procesa el instante bruto false y la temperatura bruta 25",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 24,
+            "name": "la última lectura fue rechazada por \"INSTANTE_INVALIDO\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 25,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 26,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5299
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-instantes-inválidos-sin-conversión-implícita",
+        "keyword": "Esquema del escenario",
+        "line": 37,
+        "name": "Se rechazan instantes inválidos sin conversión implícita",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 22,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 23,
+            "name": "el sensor \"S1\" procesa el instante bruto null y la temperatura bruta 25",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 24,
+            "name": "la última lectura fue rechazada por \"INSTANTE_INVALIDO\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 25,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 26,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 11099
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-aceptan-las-temperaturas-en-los-límites-exactos--40-°c-y-150-°c",
+        "keyword": "Escenario",
+        "line": 39,
+        "name": "Se aceptan las temperaturas en los límites exactos -40 °C y 150 °C",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 40,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 41,
+            "name": "el sensor \"S1\" procesa una temperatura de -40 en el instante 1",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 42,
+            "name": "la última lectura fue aceptada",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:197"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 43,
+            "name": "el último instante aceptado del sensor \"S1\" es 1",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 44,
+            "name": "el sensor \"S1\" procesa una temperatura de 150 en el instante 2",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 45,
+            "name": "la última lectura fue aceptada",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:197"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 46,
+            "name": "el último instante aceptado del sensor \"S1\" es 2",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 47,
+            "name": "el sensor \"S1\" permanece en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5800
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-temperaturas-inválidas-o-fuera-del-rango-permitido",
+        "keyword": "Esquema del escenario",
+        "line": 58,
+        "name": "Se rechazan temperaturas inválidas o fuera del rango permitido",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 50,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 51,
+            "name": "el sensor \"S1\" procesa el instante bruto 1 y la temperatura bruta -40.1",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 9099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 52,
+            "name": "la última lectura fue rechazada por \"TEMPERATURA_INVALIDA\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 53,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 54,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5200
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-temperaturas-inválidas-o-fuera-del-rango-permitido",
+        "keyword": "Esquema del escenario",
+        "line": 59,
+        "name": "Se rechazan temperaturas inválidas o fuera del rango permitido",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 50,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 51,
+            "name": "el sensor \"S1\" procesa el instante bruto 1 y la temperatura bruta 150.1",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 52,
+            "name": "la última lectura fue rechazada por \"TEMPERATURA_INVALIDA\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 53,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 54,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5300
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-temperaturas-inválidas-o-fuera-del-rango-permitido",
+        "keyword": "Esquema del escenario",
+        "line": 60,
+        "name": "Se rechazan temperaturas inválidas o fuera del rango permitido",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 50,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 51,
+            "name": "el sensor \"S1\" procesa el instante bruto 1 y la temperatura bruta NaN",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 12799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 52,
+            "name": "la última lectura fue rechazada por \"TEMPERATURA_INVALIDA\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 53,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 54,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5700
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-temperaturas-inválidas-o-fuera-del-rango-permitido",
+        "keyword": "Esquema del escenario",
+        "line": 61,
+        "name": "Se rechazan temperaturas inválidas o fuera del rango permitido",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 50,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 51,
+            "name": "el sensor \"S1\" procesa el instante bruto 1 y la temperatura bruta Infinity",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 52,
+            "name": "la última lectura fue rechazada por \"TEMPERATURA_INVALIDA\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 53,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 54,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5999
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-temperaturas-inválidas-o-fuera-del-rango-permitido",
+        "keyword": "Esquema del escenario",
+        "line": 62,
+        "name": "Se rechazan temperaturas inválidas o fuera del rango permitido",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 50,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 51,
+            "name": "el sensor \"S1\" procesa el instante bruto 1 y la temperatura bruta -Infinity",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 11499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 52,
+            "name": "la última lectura fue rechazada por \"TEMPERATURA_INVALIDA\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 53,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 54,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5200
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-temperaturas-inválidas-o-fuera-del-rango-permitido",
+        "keyword": "Esquema del escenario",
+        "line": 63,
+        "name": "Se rechazan temperaturas inválidas o fuera del rango permitido",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 50,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 51,
+            "name": "el sensor \"S1\" procesa el instante bruto 1 y la temperatura bruta \"80\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 52,
+            "name": "la última lectura fue rechazada por \"TEMPERATURA_INVALIDA\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 53,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 54,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5300
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-temperaturas-inválidas-o-fuera-del-rango-permitido",
+        "keyword": "Esquema del escenario",
+        "line": 64,
+        "name": "Se rechazan temperaturas inválidas o fuera del rango permitido",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 50,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 51,
+            "name": "el sensor \"S1\" procesa el instante bruto 1 y la temperatura bruta true",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 52,
+            "name": "la última lectura fue rechazada por \"TEMPERATURA_INVALIDA\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 10800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 53,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 54,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6300
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-temperaturas-inválidas-o-fuera-del-rango-permitido",
+        "keyword": "Esquema del escenario",
+        "line": 65,
+        "name": "Se rechazan temperaturas inválidas o fuera del rango permitido",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 50,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 51,
+            "name": "el sensor \"S1\" procesa el instante bruto 1 y la temperatura bruta false",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 52,
+            "name": "la última lectura fue rechazada por \"TEMPERATURA_INVALIDA\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 53,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 54,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5400
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;se-rechazan-temperaturas-inválidas-o-fuera-del-rango-permitido",
+        "keyword": "Esquema del escenario",
+        "line": 66,
+        "name": "Se rechazan temperaturas inválidas o fuera del rango permitido",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 50,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 51,
+            "name": "el sensor \"S1\" procesa el instante bruto 1 y la temperatura bruta null",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 52,
+            "name": "la última lectura fue rechazada por \"TEMPERATURA_INVALIDA\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 53,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 54,
+            "name": "el último instante aceptado del sensor \"S1\" es ninguno",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 14800
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;una-lectura-rechazada-no-interrumpe-la-activación-ni-avanza-el-tiempo-aceptado",
+        "keyword": "Escenario",
+        "line": 68,
+        "name": "Una lectura rechazada no interrumpe la activación ni avanza el tiempo aceptado",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 69,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6999
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "81"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 70,
+            "name": "el sensor \"S1\" procesa estas lecturas en el orden indicado:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 11300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 74,
+            "name": "el sensor \"S1\" procesa una temperatura de 200 en el instante 10",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 75,
+            "name": "la última lectura fue rechazada por \"TEMPERATURA_INVALIDA\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 76,
+            "name": "el último instante aceptado del sensor \"S1\" es 2",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 77,
+            "name": "el sensor \"S1\" procesa una temperatura de 82 en el instante 3",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 78,
+            "name": "la última lectura fue aceptada",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:197"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 79,
+            "name": "el sensor \"S1\" queda en estado ALERTA",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 80,
+            "name": "la última lectura emitió exactamente el evento \"ALERTA_ABIERTA\" para \"S1\" en el instante 3",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:221"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 17800
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;una-lectura-rechazada-durante-la-recuperación-no-interrumpe-el-cierre",
+        "keyword": "Escenario",
+        "line": 82,
+        "name": "Una lectura rechazada durante la recuperación no interrumpe el cierre",
+        "steps": [
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "instante",
+                      "temperatura"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "80"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "81"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "82"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Dado ",
+            "line": 83,
+            "name": "que el sensor \"S1\" abrió una alerta con estas lecturas:",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:39"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 21199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 88,
+            "name": "el sensor \"S1\" procesa una temperatura de 75 en el instante 4",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 89,
+            "name": "el sensor \"S1\" procesa una temperatura de -45 en el instante 5",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 90,
+            "name": "la última lectura fue rechazada por \"TEMPERATURA_INVALIDA\"",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:203"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 91,
+            "name": "el último instante aceptado del sensor \"S1\" es 4",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 92,
+            "name": "el sensor \"S1\" procesa una temperatura de 75 en el instante 6",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 93,
+            "name": "la última lectura fue aceptada",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:197"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 94,
+            "name": "el sensor \"S1\" queda en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 95,
+            "name": "la última lectura emitió exactamente el evento \"ALERTA_CERRADA\" para \"S1\" en el instante 6",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:221"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 13199
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos;una-entrada-con-múltiples-infracciones-se-rechaza-con-un-motivo-válido-y-sin-efectos",
+        "keyword": "Escenario",
+        "line": 97,
+        "name": "Una entrada con múltiples infracciones se rechaza con un motivo válido y sin efectos",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 98,
+            "name": "un sensor \"S1\" registrado y en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 99,
+            "name": "el sensor \"S1\" procesa una temperatura de 80 en el instante 1",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 100,
+            "name": "el sensor \"NO_EXISTE\" procesa el instante bruto -5 y la temperatura bruta 999",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 101,
+            "name": "la última lectura fue rechazada con un motivo válido",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:209"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 21900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 102,
+            "name": "la última lectura no emitió ningún evento",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:216"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 11700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 103,
+            "name": "el sensor \"S1\" permanece en estado NORMAL",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 104,
+            "name": "el último instante aceptado del sensor \"S1\" es 1",
+            "match": {
+              "location": "features\\steps\\motor.steps.ts:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 13199
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "validación-de-entradas-y-ausencia-de-efectos-ante-rechazos",
+    "line": 2,
+    "keyword": "Característica",
+    "name": "Validación de entradas y ausencia de efectos ante rechazos",
+    "tags": [],
+    "uri": "features\\validacion_y_rechazos.feature"
+  }
+]
