@@ -38,10 +38,10 @@ Característica: Validación de entradas y ausencia de efectos ante rechazos
 
   Escenario: Se aceptan las temperaturas en los límites exactos -40 °C y 150 °C
     Dado un sensor "S1" registrado y en estado NORMAL
-    Cuando el sensor "S1" procesa estas lecturas en el orden indicado:
-      | instante | temperatura |
-      | 1        | -40         |
-      | 2        | 150         |
+    Cuando el sensor "S1" procesa una temperatura de -40 en el instante 1
+    Entonces la última lectura fue aceptada
+    Y el último instante aceptado del sensor "S1" es 1
+    Cuando el sensor "S1" procesa una temperatura de 150 en el instante 2
     Entonces la última lectura fue aceptada
     Y el último instante aceptado del sensor "S1" es 2
     Y el sensor "S1" permanece en estado NORMAL

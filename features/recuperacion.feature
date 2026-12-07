@@ -74,6 +74,7 @@ Característica: Recuperación de alertas e histéresis
       | 2        | 0           |
       | 3        | -40         |
     Entonces el sensor "S1" permanece en estado NORMAL
+    Y el último instante aceptado del sensor "S1" es 3
     Y no se ha emitido ningún evento para "S1"
 
   Escenario: Secuencia completa de activación, interrupción y recuperación
