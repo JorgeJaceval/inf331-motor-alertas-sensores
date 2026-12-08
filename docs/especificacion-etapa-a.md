@@ -1,6 +1,6 @@
 # Especificación inicial (Etapa A)
 
-Este documento registra la especificación de comportamiento y las decisiones de contrato acordadas antes de generar la implementación del motor.
+Este documento reúne las reglas de la consigna y las decisiones necesarias para expresarlas en TypeScript. La especificación y los escenarios se conservan en la etapa A del repositorio.
 
 ## Decisiones de contrato en TypeScript
 

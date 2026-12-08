@@ -2,7 +2,7 @@
 
 Jorge Aceval (ROL: 202273513-9)
 
-Motor determinista de alertas térmicas en TypeScript, con especificación ejecutable Gherkin en español (`# language: es`), pruebas unitarias y basadas en propiedades, y barreras automatizadas mediante `crapper`, `dryer` y `mutator`.
+Para esta entrega usé un agente de IA para generar el motor en TypeScript y sus pruebas, redactar la documentación y ejecutar los controles de calidad. El comportamiento esperado proviene de las reglas de la [consigna de INF331](https://github.com/Pruebas-de-Software/supercharge-testing-with-ai/blob/main/tareas/s2_2_2026.md). La [bitácora](docs/bitacora.md) describe qué cambió a partir de los resultados de las pruebas.
 
 ## Reglas implementadas (alcance base)
 

@@ -1,6 +1,8 @@
 # Bitácora de decisiones técnicas
 
-Registro breve de decisiones tomadas, hallazgos durante la verificación y correcciones aplicadas sobre el diseño inicial.
+Pedí al agente que implementara la tarea, siguiera la consigna y publicara el resultado. También le pedí que contrastara la entrega con los requisitos. Su intervención abarcó la generación de código y pruebas, la redacción técnica y la ejecución de los controles.
+
+El caso de −40 °C muestra cómo se validó ese trabajo. La suite inicial pasaba incluso cuando una mutación hacía que el motor rechazara esa temperatura. El escenario enviaba dos lecturas y comprobaba únicamente la segunda. Al comprobar cada respuesta por separado, la prueba pudo distinguir la implementación correcta de la mutada. El [análisis de mutantes](analisis-mutantes.md) identifica el cambio exacto y el [informe comparativo](informe-comparativo.md) recoge las mediciones antes y después.
 
 ## Etapa A: especificación y contratos
 
